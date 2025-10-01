@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rataiada Apostilas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/png" href="favicons/hpjb1Xs.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="css/css-apostilas.css" rel="stylesheet">
+    <link rel="icon" href="favicons/9441-img-roxo.png">
+    <style>
+        :root {
+            --card-bg: rgba(23, 23, 24, 0.8);
+            --accent-red: #4c000f;
+            --title: #ffffff;
+            --accent-red-dark: #B91C1C;
+            --accent-red-light: #e63d64;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1 !important;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeOutScale {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+        .modal-enter { animation: fadeInScale 0.3s ease-out forwards; }
+        .modal-leave { animation: fadeOutScale 0.3s ease-in forwards; }
+        .team-member-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .team-member-btn img {
+            width: 128px;
+            height: 128px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+        }
+        #developer-modal .modal-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #a0a0a0;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative; 
+        }
+        .creator-link {
+            color: var(--accent-red-light);
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .creator-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-red-light);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .creator-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <header id="main-header-home">
+        <div class="header-left">
+            <button id="menu-toggle-btn" aria-label="Abrir menu">
+                <svg class="icon" viewbox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path></svg>
+            </button>
+            <div class="header-brand">
+                <img src="images/img-roxo.png" alt="Rataiada Logo" class="brand-logo-img">
+                <h1 class="header-title">Rataiada Apostilas</h1>
+            </div>
+        </div>
+        <div class="header-right">
+<button id="discord-btn" aria-label="Discord">
+  <img src="images/img-dc.png" alt="Discord" class="icon">
+</button>
+
+        </div>
+    </header>
+    <header id="main-header-apostilas" style="display: none;">
+        <div class="header-controls-left">
+            <button class="main-header-btn" id="back-to-home-btn">
+                <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Voltar
+            </button>
+            <button id="menu-toggle-btn-apostilas" aria-label="Abrir menu">
+                <svg class="icon" viewbox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path></svg>
+            </button>
+            <div class="header-brand">
+                <img src="images/img-roxo.png" alt="Rataiada Logo" class="brand-logo-img">
+                <h1 class="header-title">Rataiada Apostilas</h1>
+            </div>
+        </div>
+    </header>
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Menu</h2>
+            <button id="sidebar-close-btn" aria-label="Fechar menu">
+                <svg class="icon" viewbox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+            </button>
+        </div>
+        <nav>
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="#" class="active" aria-current="page">
+                        <svg class="nav-icon" viewbox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+                        Apostilas
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="donation-link">
+                        <svg class="nav-icon" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path></svg>
+                        Doa&ccedil;&atilde;o
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="credits-link">
+                        <svg class="nav-icon" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path></svg>
+                        Cr&eacute;ditos
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg class="badge-icon" viewbox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"></path>
+                    </svg>
+                    Rataiada Apostilas
+                </div>
+                <h1 class="hero-title">
+                    Encontre as <span class="gradient-text">Apostilas</span><br>
+                    ideais para acelerar seus estudos
+                </h1>
+                <p class="hero-description">
+                    Tenha acesso a conte&uacute;do de qualidade, organize seus estudos<br>
+e acompanhe seu progresso com intelig&ecirc;ncia.
+                </p>
+                <div class="hero-buttons">
+                    <button class="hero-btn primary" id="explore-btn">
+                        <span>Visualizar Apostilas</span>
+                        <svg class="btn-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">19</div>
+                        <div class="stat-label">Apostilas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">19.3k</div>
+                        <div class="stat-label">Satisfeitos!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="card-section">
+            <h2>Nossos Destaques</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon-container">
+                        <svg viewbox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2h1.72c-.45.37-.99.66-1.55.88zM12 4.07c3.95.49 7 3.85 7 7.93 0 .62-.08-1.21-.21 1.79L15 9V8c0-1.1-.9-2-2-2h-1.72c.45-.37.99-.66 1.55-.88z"></path>
+                        </svg>
+                    </div>
+                    <h3>Conte&uacute;do Atualizado</h3>
+                    <p>Materiais did&aacute;ticos sempre revisados e alinhados aos programas de ensino mais recentes.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon-container">
+                        <svg viewbox="0 0 24 24" fill="currentColor">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path>
+                        </svg>
+                    </div>
+                    <h3>Qualidade Superior</h3>
+                    <p>Apostilas elaboradas por educadores experientes, garantindo clareza e profundidade.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon-container">
+                        <svg viewbox="0 0 24 24" fill="currentColor">
+                            <path d="M19 13H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2zM5 15h14v4H5v-4zm14-10H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zM5 7h14v4H5V7z"></path>
+                        </svg>
+                    </div>
+                    <h3>Acesso F&aacute;cil</h3>
+                    <p>Disponibilidade online 24/7, permitindo que voc&ecirc; estude a qualquer hora e em qualquer lugar.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon-container">
+                        <svg viewbox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-5h1V7h-1v8zm.5 2c-.63 0-1.15-.39-1.39-.93L12 16.5c.24-.54.76-.93 1.39-.93.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"></path>
+                        </svg>
+                    </div>
+                    <h3>Suporte Dedicado</h3>
+                    <p>Equipe pronta para ajudar com d&uacute;vidas e garantir a melhor experi&ecirc;ncia de aprendizado.</p>
+                </div>
+            </div>
+        </section>
+        <section class="team-section">
+            <h2></h2>
+            <div class="team-grid">
+                <button class="team-member-btn" data-member="samuel">
+                    <img src="" alt="">
+                    <h3></h3>
+                    <p>&amp; </p>
+                </button>
+                <button class="team-member-btn" data-member="co_founder">
+                    <img src="" alt="">
+                    <h3></h3>
+                    <p></p>
+                </button>
+                <button class="team-member-btn" data-member="developer1">
+                    <img src="" alt="">
+                    <h3></h3>
+                    <p></p>
+                </button>
+                <button class="team-member-btn" data-member="developer3">
+                    <img src="" alt="">
+                    <h3></h3>
+                    <p></p>
+                </button>
+            </div>
+                <footer>
+        <p>feito por: <a href="https://github.com/arthur123-gif" target="_blank" rel="noopener noreferrer" class="creator-link">arthur</a></p>
+    </footer>
+        </section>
+        <div class="main-card">
+            <div class="toggle-switch-container">
+                <button class="toggle-switch-btn" data-level="fundamental" aria-pressed="false">
+                    <svg class="icon" viewbox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 14H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
+                    Ensino Fundamental
+                </button>
+                <button class="toggle-switch-btn active" data-level="medio" aria-pressed="true">
+                    <svg class="icon" viewbox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 14H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
+                    Ensino M&eacute;dio
+                </button>
+            </div>
+            <div class="apostilas-grid">
+            </div>
+        </div>
+    </main>
+    
+    
+    <div id="donation-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="donation-modal-title">
+        <div class="modal-container">
+            <button class="modal-close-btn" aria-label="Fechar modal">
+                <svg class="icon" viewbox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+            </button>
+            <h2 id="donation-modal-title">Apoie o Projeto!</h2>
+            <p>Sua doa&ccedil;&atilde;o ajuda a manter o Rataiada Apostilas online. Agradecemos o seu apoio!</p>
+            <div class="modal-actions">
+                <button class="modal-action-btn" type="button" onclick="window.open('https://pixgg.com/samudev','_blank','noopener,noreferrer')">Doar</button>
+            </div>
+        </div>
+    </div>
+    <div id="credits-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="credits-modal-title">
+        <div class="modal-container">
+            <button class="modal-close-btn" aria-label="Fechar modal">
+                <svg class="icon" viewbox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+            </button>
+            <h2 id="credits-modal-title">Cr&eacute;ditos</h2>
+            <p>Desenvolvido com carinho para a comunidade estudantil.</p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Scripts: Arthur / Designer</p>
+            <div class="modal-actions">
+                <button class="modal-action-btn secondary">Fechar</button>
+            </div>
+        </div>
+    </div>
+    <div id="developer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="developer-modal-title">
+        <div class="modal-container">
+            <button class="modal-close-btn" aria-label="Fechar modal">
+                <svg class="icon" viewbox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+            </button>
+            <img id="dev-modal-image" src="images/https:-redrose-apostila.camposcloud.app" alt="Foto do Desenvolvedor">
+            <h2 id="dev-modal-name"></h2>
+            <h3 id="dev-modal-role"></h3>
+            <p id="dev-modal-description"></p>
+            <div class="modal-actions">
+                <button class="modal-action-btn secondary">Fechar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/3634-src-apostilas.js"></script>
+    <script>
+    // For&ccedil;a abertura direta das apostilas, sem modal e sem atraso
+    (function(){
+        document.addEventListener('click', function(ev){
+            const btn = ev.target && ev.target.closest && ev.target.closest('.subject-button');
+            if(!btn) return;
+            ev.preventDefault();
+            if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+            ev.stopPropagation();
+            const url = btn.dataset && (btn.dataset.url || btn.dataset.link)
+                || btn.getAttribute('data-url')
+                || btn.getAttribute('data-link')
+                || btn.getAttribute('href');
+            if(url){
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }, true);
+    })();
+    </script>
+    <script defer src="js/beacon.min.js" data-cf-beacon='{"token": "2cbbf21826844ac08174628b32dc1d13"}'></script>
+</body>
+</html>
